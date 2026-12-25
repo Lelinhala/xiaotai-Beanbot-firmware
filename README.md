@@ -1,15 +1,15 @@
-# XiaoTai Robot · 微雪 ESP32-S3-CAM 双轮机器人Beanbot固件
+# Beanbot · 基于 XiaoTai 的微雪 ESP32-S3-CAM 双轮机器人固件
 
-基于 [小钛 XiaoTai](https://github.com/tangeai/xiaotai-esp32) `0.5.5` 的本地定制固件：把官方小程序/网页「实时查看」的按键接到 **PCA9685 双轮底盘、舵机和 VL6180X** 上，同时保留小钛原有的 AI 对话、微信通话、设备对讲、多人对讲和实时音视频能力。
+**Beanbot** 是一个基于 [小钛 XiaoTai](https://github.com/tangeai/xiaotai-esp32) `0.5.5` 的微雪 ESP32-S3-CAM 双轮机器人：把官方小程序/网页「实时查看」的按键接到 **PCA9685 双轮底盘、舵机和 VL6180X** 上，同时保留小钛原有的 AI 对话、微信通话、设备对讲、多人对讲和实时音视频能力。
 
-> 这是一个面向个人机器人原型的实验性分支，不是探鸽官方固件。当前只对 **微雪 ESP32-S3-CAM + PCA9685 底盘 + 舵机 + VL6180X** 这套硬件做定制；其它板型和上游功能未逐一实测。
-> Beanbot机器人详情信息移步立创开源广场：https://oshwhub.com/lemike/project_vxvbpzqm?jspm=hub.zy.zp.gc1&jlc_vid=QQBdX1MHRQRXA1VWQQRWVVECQAJfAVNQElNeUQUDFQUxVlNfT1BZU11RQ1hWVTsOAxUeFF5JWBYZEEoEHg8JSQcJGk4xDxASBxJUSEsJBAkZDxEEWQIBClsMGlwGEgZIEhk%3D
-> 
+> **Beanbot 硬件、结构、建模与制作资料**：[嘉立创开源广场 · Beanbot](https://oshwhub.com/lemike/project_vxvbpzqm?jlc_vid=QQBdX1MHRQRXA1VWQQRWVVECQAJfAVNQElNeUQUDFQUxVlNfT1BWUVReQVdcUzsOAxUeFF5JWAYHEwwTFU8NCAlJKAkaExQVTU5BCBcOAAkbBUoFGAxRDQlbHxQMSQMF)
 
 <p align="center">
-  <img src="docs/assets/robot-live-controls.jpg" alt="小钛官方小程序实时查看页面：画面、按住说话、方向盘和 K 功能键" width="360">
+  <img src="docs/assets/beanbot/Beanbot渲染图.png" alt="Beanbot 渲染图：白色圆润外壳、前置摄像头、表情屏和双轮底盘" width="760">
 </p>
-<p align="center"><sub>官方小程序「实时查看」界面（截图时还是初始按键名称）。本固件把方向盘用于控车，把 K4/K5/K6 映射为舵机控制。</sub></p>
+<p align="center"><sub>Beanbot 渲染图</sub></p>
+
+> 这是一个面向个人机器人原型的实验性分支，不是探鸽官方固件。当前只对 **微雪 ESP32-S3-CAM + PCA9685 底盘 + 舵机 + VL6180X** 这套硬件做定制；其它板型和上游功能未逐一实测。
 
 ## 这个项目能做什么
 
@@ -24,9 +24,36 @@
 
 更详细的按键协议、回执、状态机和安全边界见 [实时查看方向键与舵机控制](docs/功能/实时查看方向键控制.md)。
 
+## Beanbot 实机与功能演示
+
+<p align="center">
+  <img src="docs/assets/beanbot/Beanbot实物图.png" alt="Beanbot 实物图：3D 打印白色外壳、亮起的前置屏幕、摄像头与双轮底盘" width="480">
+</p>
+<p align="center"><sub>Beanbot 实物图</sub></p>
+
+| 基本交互 | 视觉功能 |
+| :---: | :---: |
+| <img src="docs/assets/beanbot/基本交互.gif" alt="Beanbot 基本交互演示" width="360"> | <img src="docs/assets/beanbot/视觉功能.gif" alt="Beanbot 视觉功能演示" width="360"> |
+| 基本交互 | 视觉功能 |
+| **远程遥控示意** | **通话展示** |
+| <img src="docs/assets/beanbot/远程遥控示意.gif" alt="Beanbot 远程遥控示意" width="360"> | <img src="docs/assets/beanbot/通话展示.gif" alt="Beanbot 通话展示" width="400"> |
+| 远程遥控示意 | 通话展示 |
+
+<p align="center">
+  <img src="docs/assets/beanbot/避障功能.gif" alt="Beanbot 避障功能演示" width="760">
+</p>
+<p align="center"><sub>避障功能</sub></p>
+
+> 以上 Beanbot 渲染图、实物图和 GIF 为项目作者提供的开源展示素材；部分素材可能来自不同开发阶段，具体功能与参数以本仓库代码和实机为准。
+
 ## 实时查看按键
 
 进入实时查看后界面默认展开按键。如果没有看到新按钮，或以前在「自定义」里保存过布局，请在 **自定义 → 恢复设备默认**，然后重新进入实时页面。
+
+<p align="center">
+  <img src="docs/assets/beanbot/远程遥控界面.png" alt="Beanbot 官方小程序实时查看界面：方向盘、停车、舵机左、舵机右和回中" width="360">
+</p>
+<p align="center"><sub>Beanbot 的「实时查看」遥控界面：方向盘、停车，以及 K4/K5/K6 对应的舵机左、舵机右和回中。</sub></p>
 
 | 控件 | 操作 | 行为 |
 | --- | --- | --- |
@@ -187,4 +214,4 @@ python3 tests/sdk/run.py xiaotai_app_companion --skip-dependency-tests --jobs 8
 - 上游固件：[tangeai/xiaotai-esp32](https://github.com/tangeai/xiaotai-esp32)（本工程基线为 0.5.5 的本地副本）。原项目的 SDK 架构、组件和板级文档仍保留在仓库中；上游英文 README（不含本定制说明）见 [README.en.md](README.en.md)，完整文档索引见 [docs/README.md](docs/README.md)。
 - 实时查看硬件控制协议参考：[tangeai/xiaotai-server](https://github.com/tangeai/xiaotai-server) 的 `thing-connect/device-h5-live.md`「硬件控制」章节；`profiles.stream.controls` 和 `0x00018004` / `0x00018005` 的设计来自该协议。
 - 本项目沿用上游 **MIT License**，原始版权声明及第三方许可见 [LICENSE](LICENSE)、[THIRD_PARTY.md](THIRD_PARTY.md)。新增的机器人控制代码同样以 MIT 许可提供。
-- 官方小程序截图仅用于说明操作界面；截图来自项目作者提供的实机画面，已裁掉设备标识等无关个人区域。
+- Beanbot 渲染图、实物图、演示 GIF 和官方小程序截图由项目作者提供，仅用于展示本项目。
