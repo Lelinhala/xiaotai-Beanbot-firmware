@@ -4,6 +4,11 @@
 
 > **Beanbot 硬件、结构、建模与制作资料**：[嘉立创开源广场 · Beanbot](https://oshwhub.com/lemike/project_vxvbpzqm?jlc_vid=QQBdX1MHRQRXA1VWQQRWVVECQAJfAVNQElNeUQUDFQUxVlNfT1BWUVReQVdcUzsOAxUeFF5JWAYHEwwTFU8NCAlJKAkaExQVTU5BCBcOAAkbBUoFGAxRDQlbHxQMSQMF)
 
+**B 站视频介绍：**
+
+- [给 Beanbot 换上“小钛 AI”大脑：能实时视频聊天、能看家、还能打微信电话！](https://www.bilibili.com/video/BV1hQSWzbEMv/?share_source=copy_web&vd_source=151ee6dc700bf2d0f10c973bc7d154bd)
+- [给小智AI造一个身体！从零手搓智能桌面机器人 Beanbot](https://www.bilibili.com/video/BV1TACkzWEgv/?share_source=copy_web&vd_source=151ee6dc700bf2d0f10c973bc7d154bd)
+
 <p align="center">
   <img src="docs/assets/beanbot/Beanbot渲染图.png" alt="Beanbot 渲染图：白色圆润外壳、前置摄像头、表情屏和双轮底盘" width="760">
 </p>
