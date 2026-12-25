@@ -118,19 +118,20 @@ static void Hold()
     bool cliff=false;
     if (!LiveStopping() && argument==0) {
         const int err=tof.Sample(mm,code,LiveStopping);
-        if (err==XIAOTAI_OK && mm>kCliffStopMm) cliff=true;
+        if (!LiveStopping() && (err!=XIAOTAI_OK || mm>kCliffStopMm)) cliff=true;
     }
     const char *failure=LiveStopping()?"cancelled":nullptr;
     if (!failure && !cliff &&
         drive.BeginPair(argument==0 || argument==3,argument==0 || argument==2,LiveStopping))
         failure="driver_error";
-    // Only live forward has cliff protection: >190 mm before and while moving.
-    // Reverse/turn do not read VL6180X; an invalid reading adds no restriction.
+    // Only live forward has cliff protection: a valid >190 mm reading, an
+    // out-of-range/no-target status, or an invalid reading all stop it.
+    // Reverse/turn do not read VL6180X and have no distance restriction.
     while (!failure && !cliff && !LiveStopping()) {
         if (argument==0) {
             const int err=tof.Sample(mm,code,LiveStopping);
-            if (err==XIAOTAI_OK && mm>kCliffStopMm) { cliff=true; break; }
-            if (err!=XIAOTAI_OK && LiveStopping()) break;
+            if (LiveStopping()) break;
+            if (err!=XIAOTAI_OK || mm>kCliffStopMm) { cliff=true; break; }
         }
         xiaotai_delay_ms(5);
     }
