@@ -1,8 +1,10 @@
-# XiaoTai Robot · 微雪 ESP32-S3-CAM 双轮机器人固件
+# XiaoTai Robot · 微雪 ESP32-S3-CAM 双轮机器人Beanbot固件
 
 基于 [小钛 XiaoTai](https://github.com/tangeai/xiaotai-esp32) `0.5.5` 的本地定制固件：把官方小程序/网页「实时查看」的按键接到 **PCA9685 双轮底盘、舵机和 VL6180X** 上，同时保留小钛原有的 AI 对话、微信通话、设备对讲、多人对讲和实时音视频能力。
 
 > 这是一个面向个人机器人原型的实验性分支，不是探鸽官方固件。当前只对 **微雪 ESP32-S3-CAM + PCA9685 底盘 + 舵机 + VL6180X** 这套硬件做定制；其它板型和上游功能未逐一实测。
+> Beanbot机器人详情信息移步立创开源广场：https://oshwhub.com/lemike/project_vxvbpzqm?jspm=hub.zy.zp.gc1&jlc_vid=QQBdX1MHRQRXA1VWQQRWVVECQAJfAVNQElNeUQUDFQUxVlNfT1BZU11RQ1hWVTsOAxUeFF5JWBYZEEoEHg8JSQcJGk4xDxASBxJUSEsJBAkZDxEEWQIBClsMGlwGEgZIEhk%3D
+> 
 
 <p align="center">
   <img src="docs/assets/robot-live-controls.jpg" alt="小钛官方小程序实时查看页面：画面、按住说话、方向盘和 K 功能键" width="360">
